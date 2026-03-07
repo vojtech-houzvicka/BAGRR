@@ -8,7 +8,7 @@
 PSP_MODULE_INFO("BAGRR", 0, 1, 1);
 PSP_MAIN_THREAD_ATTR(THREAD_ATTR_USER);
 
-static int running = 1;
+static volatile int running = 1;
 
 static int exit_callback(int arg1, int arg2, void *common) {
     running = 0;
@@ -30,7 +30,7 @@ static void setup_callbacks(void) {
 
 int main(void) {
     setup_callbacks();
-    gu_init();
+    gu_setup();
     sceCtrlSetSamplingCycle(0);
     sceCtrlSetSamplingMode(PSP_CTRL_MODE_ANALOG);
 

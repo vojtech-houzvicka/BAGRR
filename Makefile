@@ -9,6 +9,8 @@ CFLAGS   = -O2 -G0 -Wall -Isrc
 CXXFLAGS = $(CFLAGS) -fno-exceptions -fno-rtti
 ASFLAGS  = $(CFLAGS)
 
+LIBS = -lpspgu
+
 BUILD_PRX         = 1
 PSP_FW_VERSION    = 500
 EXTRA_TARGETS     = EBOOT.PBP

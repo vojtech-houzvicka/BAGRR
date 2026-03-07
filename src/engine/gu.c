@@ -13,7 +13,7 @@ static unsigned int *buffers[2] = {
     (unsigned int *)(VRAM_BASE + BUFFER_SIZE)
 };
 
-void gu_init(void) {
+void gu_setup(void) {
     sceGuInit();
     sceGuStart(GU_DIRECT, display_list);
     sceGuDrawBuffer(GU_PSM_8888, (void *)0,            LINE_SIZE);

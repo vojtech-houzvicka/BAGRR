@@ -6,7 +6,7 @@
 #define LINE_SIZE      512   /* power of 2, >= SCREEN_WIDTH */
 
 /* Init GU, enable display. Call once at startup. */
-void gu_init(void);
+void gu_setup(void);
 
 /* Begin a frame: submits GU clear and waits for it to complete.
    After this call, write pixels directly to gu_get_draw_buffer(). */
