@@ -1,16 +1,18 @@
-TARGET = hello
-OBJS = main.o
+TARGET = bagrr
+OBJS = main.o \
+       src/engine/gu.o \
+       src/engine/font.o \
+       src/engine/input.o \
+       src/game/menu.o
 
-CFLAGS = -O2 -G0 -Wall
+CFLAGS   = -O2 -G0 -Wall -Isrc
 CXXFLAGS = $(CFLAGS) -fno-exceptions -fno-rtti
-ASFLAGS = $(CFLAGS)
+ASFLAGS  = $(CFLAGS)
 
-# This creates the EBOOT.PBP for the PSP
-BUILD_PRX = 1
-PSP_FW_VERSION = 500
-
-EXTRA_TARGETS = EBOOT.PBP
-PSP_EBOOT_TITLE = BAGRR
+BUILD_PRX         = 1
+PSP_FW_VERSION    = 500
+EXTRA_TARGETS     = EBOOT.PBP
+PSP_EBOOT_TITLE   = BAGRR
 
 PSPSDK=$(shell psp-config --pspsdk-path)
 include $(PSPSDK)/lib/build.mak
