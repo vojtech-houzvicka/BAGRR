@@ -109,7 +109,7 @@ void font_draw_char(int x, int y, char c,
     for (int row = 0; row < FONT_CHAR_H; row++) {
         unsigned char bits = font_data[idx][row];
         for (int col = 0; col < FONT_CHAR_W; col++) {
-            if (bits & (0x80 >> col)) {
+            if (bits & (1 << col)) {
                 for (int sy = 0; sy < scale; sy++) {
                     for (int sx = 0; sx < scale; sx++) {
                         int px = x + col * scale + sx;
