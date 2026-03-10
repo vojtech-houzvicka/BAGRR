@@ -15,6 +15,10 @@ static int just_pressed(unsigned int button) {
     return (curr.Buttons & button) && !(prev.Buttons & button);
 }
 
+static int is_held(unsigned int button) {
+    return (curr.Buttons & button) != 0;
+}
+
 int input_pressed(InputAction action) {
     switch (action) {
     case INPUT_UP:
@@ -29,6 +33,23 @@ int input_pressed(InputAction action) {
         return just_pressed(PSP_CTRL_CROSS);
     case INPUT_BACK:
         return just_pressed(PSP_CTRL_CIRCLE);
+    case INPUT_REVERSE:
+        return just_pressed(PSP_CTRL_CROSS);
+    default:
+        return 0;
+    }
+}
+
+int input_held(InputAction action) {
+    switch (action) {
+    case INPUT_LBELT:
+        return is_held(PSP_CTRL_LTRIGGER);
+    case INPUT_RBELT:
+        return is_held(PSP_CTRL_RTRIGGER);
+    case INPUT_UP:
+        return is_held(PSP_CTRL_UP);
+    case INPUT_DOWN:
+        return is_held(PSP_CTRL_DOWN);
     default:
         return 0;
     }
