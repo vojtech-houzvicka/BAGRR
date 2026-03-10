@@ -3,13 +3,14 @@ OBJS = main.o \
        src/engine/gu.o \
        src/engine/font.o \
        src/engine/input.o \
+       src/engine/math_utils.o \
        src/game/menu.o
 
 CFLAGS   = -O2 -G0 -Wall -Isrc
 CXXFLAGS = $(CFLAGS) -fno-exceptions -fno-rtti
 ASFLAGS  = $(CFLAGS)
 
-LIBS = -lpspgu
+LIBS = -lpspgu -lm
 
 BUILD_PRX         = 1
 PSP_FW_VERSION    = 500
