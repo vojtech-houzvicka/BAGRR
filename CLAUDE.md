@@ -18,15 +18,19 @@ Deploy: copy `EBOOT.PBP` to `PSP/GAME/BAGRR/` on memory stick.
 ```
 src/
   engine/
-    gu.c/h      — GU init (gu_setup), double-buffered frame lifecycle
-    font.c/h    — hardcoded 8×8 bitmap font, direct VRAM pixel writes
-    input.c/h   — logical input actions (INPUT_UP/DOWN/CONFIRM/BACK)
+    gu.c/h          — GU init (gu_setup), double-buffered frame lifecycle
+    font.c/h        — hardcoded 8×8 bitmap font, direct VRAM pixel writes
+    input.c/h       — logical input actions (INPUT_UP/DOWN/CONFIRM/BACK), held buttons
+    math_utils.c/h  — sin/cos lookup table, fixed-point math
+    tilemap.c/h     — tile map renderer (ground + parking zones)
   game/
-    states.h    — GameState enum (STATE_MENU, STATE_PLAYING, STATE_EXIT)
-    menu.c/h    — title screen: navigation + rendering
-main.c          — entry point, callbacks, state machine loop
+    states.h        — GameState enum (STATE_MENU, STATE_PLAYING, STATE_LEVEL_COMPLETE, STATE_EXIT)
+    menu.c/h        — title screen: navigation + rendering
+    ssl.c/h         — SSL (excavator) entity: belt controls, movement, procedural rendering
+    level.c/h       — level state: map data, game loop, win condition, HUD
+main.c              — entry point, callbacks, state machine loop
 Makefile
-docs/plans/     — design and implementation docs
+docs/plans/         — design and implementation docs
 ```
 
 ## Rendering Architecture

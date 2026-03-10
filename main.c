@@ -4,6 +4,7 @@
 #include "engine/input.h"
 #include "game/states.h"
 #include "game/menu.h"
+#include "game/level.h"
 
 PSP_MODULE_INFO("BAGRR", 0, 1, 1);
 PSP_MAIN_THREAD_ATTR(THREAD_ATTR_USER);
@@ -35,20 +36,32 @@ int main(void) {
     sceCtrlSetSamplingMode(PSP_CTRL_MODE_ANALOG);
 
     GameState state = STATE_MENU;
+    GameState prev_state = STATE_EXIT;
 
     while (running && state != STATE_EXIT) {
+        /* One-time init on state entry */
+        if (state != prev_state) {
+            if (state == STATE_PLAYING)
+                level_init();
+            prev_state = state;
+        }
+
         input_update();
 
         switch (state) {
-        case STATE_MENU:    state = menu_update(); break;
-        default:            break;
+        case STATE_MENU:           state = menu_update(); break;
+        case STATE_PLAYING:        state = level_update(); break;
+        case STATE_LEVEL_COMPLETE: state = level_complete_update(); break;
+        default:                   break;
         }
 
         gu_start_frame();
 
         switch (state) {
-        case STATE_MENU:    menu_render(); break;
-        default:            break;
+        case STATE_MENU:           menu_render(); break;
+        case STATE_PLAYING:        level_render(); break;
+        case STATE_LEVEL_COMPLETE: level_complete_render(); break;
+        default:                   break;
         }
 
         gu_end_frame();

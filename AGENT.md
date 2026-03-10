@@ -22,6 +22,10 @@ docker run --rm -v $(pwd):/src -w /src pspdev/pspdev make
 | New game screen | `src/game/states.h`, new `src/game/<name>.c/h`, `Makefile` OBJS, `main.c` switch blocks |
 | Change font rendering | `src/engine/font.c` only |
 | Change input mapping | `src/engine/input.c` only |
+| Change math/trig | `src/engine/math_utils.c` only |
+| Change tile rendering | `src/engine/tilemap.c` only |
+| Change SSL (excavator) behavior | `src/game/ssl.c` — movement, rendering, belt controls |
+| Change level layout/win condition | `src/game/level.c` — map data, parking check |
 | Add save/load | New `src/engine/save.c/h` |
 | Add high scores | New `src/game/records.c/h` + `src/engine/save.c/h` |
 | Change title text | `src/game/menu.c` `menu_render()` |
