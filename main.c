@@ -2,6 +2,7 @@
 #include <pspctrl.h>
 #include "engine/gu.h"
 #include "engine/input.h"
+#include "engine/math_utils.h"
 #include "game/states.h"
 #include "game/menu.h"
 #include "game/level.h"
@@ -32,6 +33,7 @@ static void setup_callbacks(void) {
 int main(void) {
     setup_callbacks();
     gu_setup();
+    math_init();
     sceCtrlSetSamplingCycle(0);
     sceCtrlSetSamplingMode(PSP_CTRL_MODE_ANALOG);
 
