@@ -2,8 +2,8 @@
 #define GAME_SSL_H
 
 /* Tunable constants */
-#define SSL_MOVE_SPEED    2    /* pixels per frame when both belts run */
-#define SSL_ROTATE_SPEED  2    /* angle units per frame (~2.8 deg, full turn ~2.1s) */
+#define SSL_MOVE_SPEED    1    /* pixels per frame when both belts run */
+#define SSL_ROTATE_SPEED  1    /* angle units per frame (~1.4 deg, full turn ~4.3s) */
 
 typedef struct {
     int x_fp;       /* x position in fixed-point (>> 8 for screen pixels) */

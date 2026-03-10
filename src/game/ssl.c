@@ -16,9 +16,9 @@
    Tracks: |lx| >= 2
    Front:  ly >= 3 and |lx| <= 1 */
 
-#define SSL_HALF_W  3
-#define SSL_HALF_L  5
-#define SSL_RENDER_R 7   /* bounding radius for rendering loop */
+#define SSL_HALF_W  5
+#define SSL_HALF_L  8
+#define SSL_RENDER_R 11   /* bounding radius for rendering loop */
 
 void ssl_init(SSL *ssl, int screen_x, int screen_y) {
     ssl->x_fp = INT_TO_FP(screen_x);
@@ -81,7 +81,7 @@ void ssl_render(const SSL *ssl) {
                 ly >= -SSL_HALF_L && ly <= SSL_HALF_L) {
                 if (lx <= -(SSL_HALF_W - 1) || lx >= (SSL_HALF_W - 1)) {
                     color = COLOR_TRACKS;
-                } else if (ly >= (SSL_HALF_L - 2) && lx >= -1 && lx <= 1) {
+                } else if (ly >= (SSL_HALF_L - 3) && lx >= -2 && lx <= 2) {
                     color = COLOR_FRONT;
                 } else {
                     color = COLOR_BODY;
