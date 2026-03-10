@@ -6,7 +6,8 @@ OBJS = main.o \
        src/engine/math_utils.o \
        src/engine/tilemap.o \
        src/game/menu.o \
-       src/game/ssl.o
+       src/game/ssl.o \
+       src/game/level.o
 
 CFLAGS   = -O2 -G0 -Wall -Isrc
 CXXFLAGS = $(CFLAGS) -fno-exceptions -fno-rtti

@@ -3,7 +3,8 @@
 
 typedef enum {
     STATE_MENU,
-    STATE_PLAYING,   /* stub — future gameplay loop */
+    STATE_PLAYING,
+    STATE_LEVEL_COMPLETE,
     STATE_EXIT
 } GameState;
 
