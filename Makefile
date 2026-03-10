@@ -4,6 +4,7 @@ OBJS = main.o \
        src/engine/font.o \
        src/engine/input.o \
        src/engine/math_utils.o \
+       src/engine/tilemap.o \
        src/game/menu.o
 
 CFLAGS   = -O2 -G0 -Wall -Isrc
