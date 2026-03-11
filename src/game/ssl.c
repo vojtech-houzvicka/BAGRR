@@ -2,44 +2,42 @@
 #include "../engine/input.h"
 #include "../engine/math_utils.h"
 #include "../engine/tilemap.h"
-
 #include "../engine/sprite.h"
-#include "../../assets/processed/ssl_32x32.h"
+
+#include "../../assets/processed/ssl_side_32x32.h"
+#include "../../assets/processed/ssl_down_32x32.h"
+#include "../../assets/processed/ssl_up_32x32.h"
 
 void ssl_init(SSL *ssl, int screen_x, int screen_y) {
     ssl->x_fp = INT_TO_FP(screen_x);
     ssl->y_fp = INT_TO_FP(screen_y);
-    ssl->angle = ANGLE_N;
-    ssl->reverse = 0;
+    ssl->dir = DIR_DOWN;
+    ssl->moving = 0;
 }
 
 void ssl_update(SSL *ssl) {
-    int left  = input_held(INPUT_LBELT);
-    int right = input_held(INPUT_RBELT);
+    ssl->moving = 0;
 
-    /* Toggle reverse mode on X press */
-    if (input_pressed(INPUT_REVERSE))
-        ssl->reverse ^= 1;
-
-    if (left && right) {
-        /* Both belts: move forward (or backward in reverse) */
-        int sa = math_sin(ssl->angle);
-        int ca = math_cos(ssl->angle);
-        int dir = ssl->reverse ? -1 : 1;
-        ssl->x_fp += dir * SSL_MOVE_SPEED * sa;
-        ssl->y_fp -= dir * SSL_MOVE_SPEED * ca;
-    } else if (left) {
-        /* Left belt only: pivot clockwise (turn right) */
-        int dir = ssl->reverse ? -1 : 1;
-        ssl->angle = (ssl->angle + dir * SSL_ROTATE_SPEED) & ANGLE_MASK;
-    } else if (right) {
-        /* Right belt only: pivot counter-clockwise (turn left) */
-        int dir = ssl->reverse ? -1 : 1;
-        ssl->angle = (ssl->angle - dir * SSL_ROTATE_SPEED) & ANGLE_MASK;
+    if (input_held(INPUT_UP)) {
+        ssl->y_fp -= SSL_MOVE_SPEED;
+        ssl->dir = DIR_UP;
+        ssl->moving = 1;
+    } else if (input_held(INPUT_DOWN)) {
+        ssl->y_fp += SSL_MOVE_SPEED;
+        ssl->dir = DIR_DOWN;
+        ssl->moving = 1;
+    } else if (input_held(INPUT_LEFT)) {
+        ssl->x_fp -= SSL_MOVE_SPEED;
+        ssl->dir = DIR_LEFT;
+        ssl->moving = 1;
+    } else if (input_held(INPUT_RIGHT)) {
+        ssl->x_fp += SSL_MOVE_SPEED;
+        ssl->dir = DIR_RIGHT;
+        ssl->moving = 1;
     }
 
     /* Clamp to map boundaries */
-    int margin = INT_TO_FP(SSL_SPRITE_W / 2);
+    int margin = INT_TO_FP(16);
     int max_x  = INT_TO_FP(MAP_W * TILE_SIZE) - margin;
     int max_y  = INT_TO_FP(MAP_H * TILE_SIZE) - margin;
     if (ssl->x_fp < margin)  ssl->x_fp = margin;
@@ -49,10 +47,23 @@ void ssl_update(SSL *ssl) {
 }
 
 void ssl_render(const SSL *ssl) {
-    /* Sprite was exported facing south (bucket at bottom of image). */
-    sprite_render(ssl_sprite, SSL_SPRITE_W, SSL_SPRITE_H,
-                  ssl_screen_x(ssl), ssl_screen_y(ssl),
-                  ssl->angle, ANGLE_S);
+    int cx = ssl_screen_x(ssl);
+    int cy = ssl_screen_y(ssl);
+
+    switch (ssl->dir) {
+    case DIR_UP:
+        sprite_blit(ssl_up_sprite, SSL_UP_SPRITE_W, SSL_UP_SPRITE_H, cx, cy);
+        break;
+    case DIR_DOWN:
+        sprite_blit(ssl_down_sprite, SSL_DOWN_SPRITE_W, SSL_DOWN_SPRITE_H, cx, cy);
+        break;
+    case DIR_LEFT:
+        sprite_blit(ssl_side_sprite, SSL_SIDE_SPRITE_W, SSL_SIDE_SPRITE_H, cx, cy);
+        break;
+    case DIR_RIGHT:
+        sprite_blit_flip_h(ssl_side_sprite, SSL_SIDE_SPRITE_W, SSL_SIDE_SPRITE_H, cx, cy);
+        break;
+    }
 }
 
 int ssl_screen_x(const SSL *ssl) {
