@@ -124,6 +124,41 @@ def crop_and_resize(img, target_w, target_h):
     return img.resize((target_w, target_h), resample=Image.NEAREST)
 
 
+def crop_to_content(img):
+    """Crop image to its non-transparent content bounding box."""
+    bbox = img.getbbox()
+    if bbox is None:
+        return img  # fully transparent — return as-is
+    return img.crop(bbox)
+
+
+def fit_to_canvas(img, target_w, target_h, padding=1):
+    """Scale content to fit (target - 2*padding) then center on target canvas.
+
+    1. Crop to content bounding box
+    2. Scale to fill inner area (preserving aspect ratio, nearest-neighbor)
+    3. Center on transparent canvas of target dimensions
+    """
+    img = crop_to_content(img)
+
+    inner_w = target_w - 2 * padding
+    inner_h = target_h - 2 * padding
+
+    src_w, src_h = img.size
+    scale = min(inner_w / src_w, inner_h / src_h)
+    new_w = max(1, int(src_w * scale))
+    new_h = max(1, int(src_h * scale))
+
+    img = img.resize((new_w, new_h), resample=Image.NEAREST)
+
+    canvas = Image.new("RGBA", (target_w, target_h), (0, 0, 0, 0))
+    offset_x = (target_w - new_w) // 2
+    offset_y = (target_h - new_h) // 2
+    canvas.paste(img, (offset_x, offset_y))
+
+    return canvas
+
+
 def pad_to_pot(img):
     """Pad image canvas to next power-of-two dimensions (top-left origin)."""
     w, h = img.size
@@ -190,7 +225,13 @@ if __name__ == "__main__":
     img = remove_green(img)
     if args.defring:
         img = defring(img)
-    img = crop_and_resize(img, width, height)
+
+    if args.alpha:
+        # Sprites: crop to content, scale to fit with 1px padding, center on canvas
+        img = fit_to_canvas(img, width, height)
+    else:
+        # Backgrounds: center-crop to aspect ratio and resize
+        img = crop_and_resize(img, width, height)
 
     if args.pot:
         img = pad_to_pot(img)
