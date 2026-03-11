@@ -6,6 +6,7 @@
 #include "game/states.h"
 #include "game/menu.h"
 #include "game/level.h"
+#include "game/playground.h"
 
 PSP_MODULE_INFO("BAGRR", 0, 1, 1);
 PSP_MAIN_THREAD_ATTR(THREAD_ATTR_USER);
@@ -54,6 +55,7 @@ int main(void) {
         case STATE_MENU:           state = menu_update(); break;
         case STATE_PLAYING:        state = level_update(); break;
         case STATE_LEVEL_COMPLETE: state = level_complete_update(); break;
+        case STATE_PLAYGROUND:     state = playground_update(); break;
         default:                   break;
         }
 
@@ -63,6 +65,7 @@ int main(void) {
         case STATE_MENU:           menu_render(); break;
         case STATE_PLAYING:        level_render(); break;
         case STATE_LEVEL_COMPLETE: level_complete_render(); break;
+        case STATE_PLAYGROUND:     playground_render(); break;
         default:                   break;
         }
 

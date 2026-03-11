@@ -8,7 +8,8 @@ OBJS = main.o \
        src/engine/sprite.o \
        src/game/menu.o \
        src/game/ssl.o \
-       src/game/level.o
+       src/game/level.o \
+       src/game/playground.o
 
 CFLAGS   = -O2 -G0 -Wall -Isrc
 CXXFLAGS = $(CFLAGS) -fno-exceptions -fno-rtti

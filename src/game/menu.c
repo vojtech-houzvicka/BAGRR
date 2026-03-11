@@ -3,9 +3,10 @@
 #include "../engine/input.h"
 #include "../engine/gu.h"
 
-#define MENU_ITEMS     2
+#define MENU_ITEMS     3
 #define ITEM_NEW_GAME  0
-#define ITEM_EXIT      1
+#define ITEM_PLAYGROUND 1
+#define ITEM_EXIT      2
 
 #define COLOR_WHITE   0xFFFFFFFFu
 #define COLOR_GREY    0xFF888888u
@@ -13,7 +14,7 @@
 
 static int selected = 0;
 
-static const char *labels[MENU_ITEMS] = { "NEW GAME", "EXIT" };
+static const char *labels[MENU_ITEMS] = { "NEW GAME", "PLAYGROUND", "EXIT" };
 
 GameState menu_update(void) {
     if (input_pressed(INPUT_UP))
@@ -21,8 +22,9 @@ GameState menu_update(void) {
     if (input_pressed(INPUT_DOWN))
         selected = (selected + 1) % MENU_ITEMS;
     if (input_pressed(INPUT_CONFIRM)) {
-        if (selected == ITEM_NEW_GAME) return STATE_PLAYING;
-        if (selected == ITEM_EXIT)     return STATE_EXIT;
+        if (selected == ITEM_NEW_GAME)   return STATE_PLAYING;
+        if (selected == ITEM_PLAYGROUND) return STATE_PLAYGROUND;
+        if (selected == ITEM_EXIT)       return STATE_EXIT;
     }
     return STATE_MENU;
 }
