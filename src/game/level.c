@@ -3,7 +3,6 @@
 #include "../engine/tilemap.h"
 #include "../engine/font.h"
 #include "../engine/input.h"
-#include "../engine/math_utils.h"
 
 /* Level 1 map: empty field with parking zone at bottom-right */
 static const unsigned char level1_map[MAP_H * MAP_W] = {
@@ -56,11 +55,6 @@ GameState level_update(void) {
 void level_render(void) {
     tilemap_render(level1_map);
     ssl_render(&ssl);
-
-    /* HUD: show reverse indicator */
-    if (ssl.reverse) {
-        font_draw_text(4, 4, "REVERSE", 0xFF0000FFu, 1);
-    }
 }
 
 GameState level_complete_update(void) {
