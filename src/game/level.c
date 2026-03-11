@@ -55,6 +55,12 @@ GameState level_update(void) {
 void level_render(void) {
     tilemap_render(level1_map);
     ssl_render(&ssl);
+
+    /* Shovel HUD */
+    if (input_held(INPUT_SHOVEL_UP))
+        font_draw_text(4, 4, "SHOVEL UP", 0xFF00FFFFu, 1);
+    else if (input_held(INPUT_SHOVEL_DOWN))
+        font_draw_text(4, 4, "SHOVEL DOWN", 0xFF00FFFFu, 1);
 }
 
 GameState level_complete_update(void) {
