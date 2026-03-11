@@ -26,7 +26,7 @@ src/
   game/
     states.h        — GameState enum (STATE_MENU, STATE_PLAYING, STATE_LEVEL_COMPLETE, STATE_EXIT)
     menu.c/h        — title screen: navigation + rendering
-    ssl.c/h         — SSL (excavator) entity: belt controls, movement, procedural rendering
+    ssl.c/h         — SSL (excavator) entity: 4-directional movement, directional sprite rendering
     level.c/h       — level state: map data, game loop, win condition, HUD
 main.c              — entry point, callbacks, state machine loop
 Makefile
