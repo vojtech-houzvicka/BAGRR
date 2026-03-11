@@ -56,6 +56,23 @@ docs/plans/         — design and implementation docs
 - `src/game/profile.c` — player profiles
 - New states: `STATE_RECORDS`, `STATE_PROFILE`
 
+## Art Pipeline
+
+Generate pixel art assets using ChatGPT with the prompt template in `prompts/psp-scene.md`.
+Download images to `assets/raw/`, then process:
+
+```bash
+python3 scripts/psp_convert.py assets/raw/<file>.png --size <W>x<H> --name <name>
+# or from Claude Code:
+/psp-convert
+```
+
+Output lands in `assets/processed/<name>_<W>x<H>.png`.
+
+**Flags:** `--alpha` (keep transparency for sprites) · `--pot` (power-of-two pad for in-game textures)
+
+**Dependency:** `pip install Pillow`
+
 ## Rule
 
 **Keep this file up to date.** Update it whenever you change the architecture, add a module, or change the build process.
