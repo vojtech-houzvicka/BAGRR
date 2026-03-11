@@ -4,12 +4,13 @@
 typedef enum {
     INPUT_UP       = 0,
     INPUT_DOWN     = 1,
-    INPUT_CONFIRM  = 2,
-    INPUT_BACK     = 3,
-    INPUT_LBELT    = 4,   /* L shoulder — left belt */
-    INPUT_RBELT    = 5,   /* R shoulder — right belt */
-    INPUT_REVERSE  = 6,   /* X — toggle reverse mode */
-    INPUT_COUNT    = 7
+    INPUT_LEFT     = 2,
+    INPUT_RIGHT    = 3,
+    INPUT_CONFIRM  = 4,
+    INPUT_BACK     = 5,
+    INPUT_SHOVEL_UP   = 6,   /* L shoulder — raise shovel */
+    INPUT_SHOVEL_DOWN = 7,   /* R shoulder — lower shovel */
+    INPUT_COUNT    = 8
 } InputAction;
 
 /* Call once per frame before any input checks. */

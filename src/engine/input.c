@@ -29,12 +29,22 @@ int input_pressed(InputAction action) {
         return just_pressed(PSP_CTRL_DOWN) ||
                (curr.Ly > ANALOG_CENTER + ANALOG_DEADZONE &&
                 prev.Ly <= ANALOG_CENTER + ANALOG_DEADZONE);
+    case INPUT_LEFT:
+        return just_pressed(PSP_CTRL_LEFT) ||
+               (curr.Lx < ANALOG_CENTER - ANALOG_DEADZONE &&
+                prev.Lx >= ANALOG_CENTER - ANALOG_DEADZONE);
+    case INPUT_RIGHT:
+        return just_pressed(PSP_CTRL_RIGHT) ||
+               (curr.Lx > ANALOG_CENTER + ANALOG_DEADZONE &&
+                prev.Lx <= ANALOG_CENTER + ANALOG_DEADZONE);
     case INPUT_CONFIRM:
         return just_pressed(PSP_CTRL_CROSS);
     case INPUT_BACK:
         return just_pressed(PSP_CTRL_CIRCLE);
-    case INPUT_REVERSE:
-        return just_pressed(PSP_CTRL_CROSS);
+    case INPUT_SHOVEL_UP:
+        return just_pressed(PSP_CTRL_LTRIGGER);
+    case INPUT_SHOVEL_DOWN:
+        return just_pressed(PSP_CTRL_RTRIGGER);
     default:
         return 0;
     }
@@ -42,14 +52,22 @@ int input_pressed(InputAction action) {
 
 int input_held(InputAction action) {
     switch (action) {
-    case INPUT_LBELT:
-        return is_held(PSP_CTRL_LTRIGGER);
-    case INPUT_RBELT:
-        return is_held(PSP_CTRL_RTRIGGER);
     case INPUT_UP:
-        return is_held(PSP_CTRL_UP);
+        return is_held(PSP_CTRL_UP) ||
+               curr.Ly < ANALOG_CENTER - ANALOG_DEADZONE;
     case INPUT_DOWN:
-        return is_held(PSP_CTRL_DOWN);
+        return is_held(PSP_CTRL_DOWN) ||
+               curr.Ly > ANALOG_CENTER + ANALOG_DEADZONE;
+    case INPUT_LEFT:
+        return is_held(PSP_CTRL_LEFT) ||
+               curr.Lx < ANALOG_CENTER - ANALOG_DEADZONE;
+    case INPUT_RIGHT:
+        return is_held(PSP_CTRL_RIGHT) ||
+               curr.Lx > ANALOG_CENTER + ANALOG_DEADZONE;
+    case INPUT_SHOVEL_UP:
+        return is_held(PSP_CTRL_LTRIGGER);
+    case INPUT_SHOVEL_DOWN:
+        return is_held(PSP_CTRL_RTRIGGER);
     default:
         return 0;
     }
