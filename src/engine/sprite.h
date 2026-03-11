@@ -14,4 +14,11 @@
 void sprite_render(const unsigned int *data, int w, int h,
                    int cx, int cy, int angle, int base_angle);
 
+/* Blit a sprite centered at (cx, cy) with no rotation.
+ * Simpler and faster than sprite_render — use for axis-aligned sprites. */
+void sprite_blit(const unsigned int *data, int w, int h, int cx, int cy);
+
+/* Same as sprite_blit but flipped horizontally (for left→right mirroring). */
+void sprite_blit_flip_h(const unsigned int *data, int w, int h, int cx, int cy);
+
 #endif

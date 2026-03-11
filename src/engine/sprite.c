@@ -49,3 +49,45 @@ void sprite_render(const unsigned int *data, int w, int h,
         }
     }
 }
+
+void sprite_blit(const unsigned int *data, int w, int h, int cx, int cy) {
+    unsigned int *fb = gu_get_draw_buffer();
+    int hw = w / 2;
+    int hh = h / 2;
+
+    for (int py = 0; py < h; py++) {
+        int screeny = cy - hh + py;
+        if (screeny < 0 || screeny >= SCREEN_HEIGHT) continue;
+
+        for (int px = 0; px < w; px++) {
+            unsigned int pixel = data[py * w + px];
+            if ((pixel >> 24) == 0) continue;
+
+            int screenx = cx - hw + px;
+            if (screenx < 0 || screenx >= SCREEN_WIDTH) continue;
+
+            fb[screeny * LINE_SIZE + screenx] = pixel;
+        }
+    }
+}
+
+void sprite_blit_flip_h(const unsigned int *data, int w, int h, int cx, int cy) {
+    unsigned int *fb = gu_get_draw_buffer();
+    int hw = w / 2;
+    int hh = h / 2;
+
+    for (int py = 0; py < h; py++) {
+        int screeny = cy - hh + py;
+        if (screeny < 0 || screeny >= SCREEN_HEIGHT) continue;
+
+        for (int px = 0; px < w; px++) {
+            unsigned int pixel = data[py * w + (w - 1 - px)];
+            if ((pixel >> 24) == 0) continue;
+
+            int screenx = cx - hw + px;
+            if (screenx < 0 || screenx >= SCREEN_WIDTH) continue;
+
+            fb[screeny * LINE_SIZE + screenx] = pixel;
+        }
+    }
+}
