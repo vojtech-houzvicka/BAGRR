@@ -11,11 +11,11 @@ import argparse
 import math
 import os
 import sys
-from PIL import Image
+from collections import deque
+from PIL import Image, ImageFilter
 
 
-GREEN = (0, 255, 0)
-GREEN_THRESHOLD = 30  # tolerance for near-green pixels
+GREEN_THRESHOLD = 60  # how far a pixel can deviate from pure #00FF00 and still be background
 
 
 def parse_args():
@@ -27,6 +27,8 @@ def parse_args():
     p.add_argument("--pot", action="store_true", help="Pad canvas to next power-of-two")
     p.add_argument("--output-c", action="store_true",
                    help="Also write a C header with pixel data as ABGR uint32 array")
+    p.add_argument("--defring", action="store_true",
+                   help="Erode alpha by 1px after green removal to clean up edge fringing")
     return p.parse_args()
 
 
@@ -53,19 +55,53 @@ def output_path(name, width, height):
     return f"assets/processed/{name}_{width}x{height}.png"
 
 
+def _is_green(r, g, b):
+    return g > 200 and r < g - GREEN_THRESHOLD and b < g - GREEN_THRESHOLD
+
+
 def remove_green(img):
-    """Replace #00FF00 (and near-green) pixels with transparency."""
+    """Flood-fill from image edges to remove the #00FF00 background.
+
+    Only removes pixels that are connected to the outer border, so any
+    green-ish content inside the sprite is preserved.
+    """
     img = img.convert("RGBA")
     pixels = img.load()
     w, h = img.size
+    visited = [[False] * h for _ in range(w)]
+    queue = deque()
+
+    # Seed from every edge pixel that looks green
+    for x in range(w):
+        for y in (0, h - 1):
+            if not visited[x][y] and _is_green(*pixels[x, y][:3]):
+                visited[x][y] = True
+                queue.append((x, y))
     for y in range(h):
-        for x in range(w):
-            r, g, b, a = pixels[x, y]
-            if (g > 200
-                    and r < g - GREEN_THRESHOLD
-                    and b < g - GREEN_THRESHOLD):
-                pixels[x, y] = (0, 0, 0, 0)
+        for x in (0, w - 1):
+            if not visited[x][y] and _is_green(*pixels[x, y][:3]):
+                visited[x][y] = True
+                queue.append((x, y))
+
+    while queue:
+        x, y = queue.popleft()
+        pixels[x, y] = (0, 0, 0, 0)
+        for dx, dy in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+            nx, ny = x + dx, y + dy
+            if 0 <= nx < w and 0 <= ny < h and not visited[nx][ny]:
+                if _is_green(*pixels[nx, ny][:3]):
+                    visited[nx][ny] = True
+                    queue.append((nx, ny))
+
     return img
+
+
+def defring(img):
+    """Erode alpha channel by 1px to remove residual green fringing at edges."""
+    r, g, b, a = img.split()
+    # MinFilter shrinks bright (opaque) regions → eats 1px of fringe
+    a = a.filter(ImageFilter.MinFilter(3))
+    return Image.merge("RGBA", (r, g, b, a))
 
 
 def crop_and_resize(img, target_w, target_h):
@@ -152,6 +188,8 @@ if __name__ == "__main__":
 
     img = Image.open(args.input)
     img = remove_green(img)
+    if args.defring:
+        img = defring(img)
     img = crop_and_resize(img, width, height)
 
     if args.pot:
