@@ -5,6 +5,7 @@ OBJS = main.o \
        src/engine/input.o \
        src/engine/math_utils.o \
        src/engine/tilemap.o \
+       src/engine/sprite.o \
        src/game/menu.o \
        src/game/ssl.o \
        src/game/level.o
