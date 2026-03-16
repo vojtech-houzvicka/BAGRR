@@ -32,6 +32,7 @@ static const unsigned char level1_map[MAP_H * MAP_W] = {
 static SSL ssl;
 
 void level_init(void) {
+    tilemap_init(0xBAD00DAD);
     ssl_init(&ssl, SSL_START_X, SSL_START_Y);
 }
 
