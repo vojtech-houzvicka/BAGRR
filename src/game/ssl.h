@@ -1,7 +1,7 @@
 #ifndef GAME_SSL_H
 #define GAME_SSL_H
 
-#define SSL_MOVE_SPEED  2   /* pixels per frame */
+#define SSL_MOVE_SPEED  (2 << 8)   /* 2 pixels per frame in fixed-point */
 
 typedef enum {
     DIR_UP    = 0,
