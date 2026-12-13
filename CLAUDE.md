@@ -13,6 +13,18 @@ Deploy: copy `EBOOT.PBP` to `PSP/GAME/BAGRR/` on memory stick.
 
 **Rule: always run build before committing. Include EBOOT.PBP + PARAM.SFO in every commit.**
 
+## Testing (PPSSPP Emulator)
+
+After every successful build, open the game in PPSSPP:
+
+```bash
+pkill -x PPSSPPSDL; sleep 0.5; open -a ~/Applications/PPSSPPSDL.app EBOOT.PBP
+```
+
+**Rule: always launch PPSSPP after a new build so the result can be visually verified.**
+
+**Note:** PPSSPP must use **Software rendering** (Settings > Graphics > Backend > Software) because the game writes pixels directly to VRAM.
+
 ## Project Structure
 
 ```
