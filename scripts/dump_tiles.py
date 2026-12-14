@@ -81,7 +81,8 @@ def generate_tiles(seed):
             for x in range(TILE_SIZE):
                 # Base noise
                 v = rng.next()
-                noise = (int(v & 0x3F) - 32) * roughness // 16
+                # int(/) truncates toward zero like C; // would floor
+                noise = int((int(v & 0x3F) - 32) * roughness / 16)
 
                 r = SAND_R + bias_r + noise
                 g = SAND_G + bias_g + noise
