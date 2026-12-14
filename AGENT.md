@@ -6,11 +6,11 @@ Quick reference for agentic work on this repo.
 
 ```bash
 # Build
-docker run --rm -v $(pwd):/src -w /src pspdev/pspdev make
+docker run --rm --platform linux/amd64 -v $(pwd):/src -w /src pspdev/pspdev make
 
 # Clean build
-docker run --rm -v $(pwd):/src -w /src pspdev/pspdev make clean && \
-docker run --rm -v $(pwd):/src -w /src pspdev/pspdev make
+docker run --rm --platform linux/amd64 -v $(pwd):/src -w /src pspdev/pspdev make clean && \
+docker run --rm --platform linux/amd64 -v $(pwd):/src -w /src pspdev/pspdev make
 ```
 
 **Always run build before committing. Always include EBOOT.PBP + PARAM.SFO in commits.**

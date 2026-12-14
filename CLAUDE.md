@@ -5,7 +5,7 @@ PSP 3000 homebrew game. Built with PSPSDK in C.
 ## Build
 
 ```bash
-docker run --rm -v $(pwd):/src -w /src pspdev/pspdev make
+docker run --rm --platform linux/amd64 -v $(pwd):/src -w /src pspdev/pspdev make
 ```
 
 Output: `EBOOT.PBP` + `PARAM.SFO` in project root.
