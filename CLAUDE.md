@@ -32,16 +32,21 @@ src/
   engine/
     gu.c/h          — GU init (gu_setup), double-buffered frame lifecycle
     font.c/h        — hardcoded 8×8 bitmap font, direct VRAM pixel writes
-    input.c/h       — logical input actions (INPUT_UP/DOWN/CONFIRM/BACK), held buttons
+    input.c/h       — logical input actions (UP/DOWN/LEFT/RIGHT/CONFIRM/BACK/SHOVEL_UP/SHOVEL_DOWN), D-pad + analog stick, held buttons
     math_utils.c/h  — sin/cos lookup table, fixed-point math
     tilemap.c/h     — tile map renderer (ground + parking zones)
+    sprite.c/h      - sprite blit, horizontal flip, rotated render
   game/
-    states.h        — GameState enum (STATE_MENU, STATE_PLAYING, STATE_LEVEL_COMPLETE, STATE_EXIT)
+    states.h        — GameState enum (STATE_MENU, STATE_PLAYING, STATE_LEVEL_COMPLETE, STATE_PLAYGROUND, STATE_EXIT)
     menu.c/h        — title screen: navigation + rendering
     ssl.c/h         — SSL (excavator) entity: 4-directional movement, directional sprite rendering
     level.c/h       — level state: map data, game loop, win condition, HUD
+    playground.c/h  - sprite playground: sprite versions side by side
 main.c              — entry point, callbacks, state machine loop
 Makefile
+assets/             - raw/ AI images, processed/ PSP-ready PNGs + C headers
+prompts/            - ChatGPT prompts for the art
+scripts/            - psp_convert.py (art pipeline), dump_tiles.py (ground tile previews)
 docs/plans/         — design and implementation docs
 ```
 
